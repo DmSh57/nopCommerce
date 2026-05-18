@@ -1,0 +1,53 @@
+package pages;
+
+import dto.Account;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import wrappers.AddressTextarea;
+import wrappers.Input;
+import wrappers.Select;
+
+public class AddAccountPage extends BasePage {
+
+    Input nameInput;
+    Input phoneInput;
+    Input faxInput;
+    Input websiteInput;
+    AddressTextarea streetTextarea;
+    Select typeSelect;
+    Select industrySelect;
+
+    public AddAccountPage(WebDriver driver) {
+        super(driver);
+
+        nameInput = new Input(driver, "name");
+        phoneInput = new Input(driver, "phone_office");
+        faxInput = new Input(driver, "phone_fax");
+        websiteInput = new Input(driver, "website");
+        streetTextarea = new AddressTextarea(
+                driver,
+                "Billing Address",
+                "Street");
+        typeSelect = new Select(driver, "account_type");
+        industrySelect = new Select(driver, "industry");
+    }
+
+    public void fillForm(Account account) {
+
+        nameInput.write(account.getName());
+        phoneInput.write(account.getPhone());
+        faxInput.write(account.getFax());
+        websiteInput.write(account.getWebsite());
+        streetTextarea.write(account.getStreet());
+        typeSelect.select(account.getType());
+        industrySelect.select(account.getIndustry());
+    }
+
+    public void clickSave() {
+        WebElement saveButton = wait.until(ExpectedConditions.presenceOfElementLocated(By.id("SAVE")));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", saveButton);
+    }
+}
