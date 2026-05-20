@@ -6,7 +6,6 @@ public class AccountTest extends BaseTest {
 
     @Test
     public void createAccountTest() {
-
         Account account = new Account(
                 "Test Company",
                 "123456",
@@ -15,11 +14,11 @@ public class AccountTest extends BaseTest {
                 "Test Street",
                 "Investor",
                 "Banking");
-        loginPage.open();
-        loginPage.login("will", "will");
-        mainPage.openNewAccountPage();
-        addAccountPage.fillForm(account);
-        addAccountPage.clickSave();
+        loginPage.open()
+                .login("will", "will")
+                .openNewAccountPage()
+                .fillForm(account)
+                .clickSave();
         Assert.assertTrue(accountPage.getAccountName().equalsIgnoreCase(account.getName()));
     }
 }

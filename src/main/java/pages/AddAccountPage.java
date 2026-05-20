@@ -35,7 +35,19 @@ public class AddAccountPage extends BasePage {
         industrySelect = new Select(driver, "industry");
     }
 
-    public void fillForm(Account account) {
+    @Override
+    public AddAccountPage open() {
+        driver.get("https://demo.suiteondemand.com/index.php?module=Accounts&action=EditView");
+        return isPageOpened();
+    }
+
+    @Override
+    public AddAccountPage isPageOpened() {
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.id("SAVE")));
+        return this;
+    }
+
+    public AddAccountPage fillForm(Account account) {
 
         nameInput.write(account.getName());
         phoneInput.write(account.getPhone());
@@ -44,10 +56,12 @@ public class AddAccountPage extends BasePage {
         streetTextarea.write(account.getStreet());
         typeSelect.select(account.getType());
         industrySelect.select(account.getIndustry());
+        return this;
     }
 
-    public void clickSave() {
+    public AccountPage clickSave() {
         WebElement saveButton = wait.until(ExpectedConditions.presenceOfElementLocated(By.id("SAVE")));
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", saveButton);
+        return new AccountPage(driver);
     }
 }

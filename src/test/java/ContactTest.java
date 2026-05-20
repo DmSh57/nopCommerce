@@ -16,15 +16,13 @@ public class ContactTest extends BaseTest {
                 "test@test.com",
                 "+37529",
                 "Test description");
-        loginPage.open();
-        loginPage.login("will", "will");
-        mainPage.openNewContactPage();
-        addContactPage.fillForm(contact);
-        addContactPage.clickSave();
-        Thread.sleep(2000);
+        loginPage.open()
+                .login("will", "will")
+                .openNewContactPage()
+                .fillForm(contact)
+                .clickSave()
+                .isPageOpened();
         Assert.assertTrue(
-                driver.getPageSource().contains(contact.getFirstName()),
-                "Контакт не создан"
-        );
+                contactPage.getContactName().contains(contact.getFirstName()));
     }
 }
