@@ -33,7 +33,19 @@ public class AddContactPage extends BasePage {
         descriptionTextarea = new Textarea(driver, "description");
     }
 
-    public void fillForm(Contact contact) {
+    @Override
+    public AddContactPage open() {
+        driver.get("https://demo.suiteondemand.com/index.php?module=Contacts&action=EditView");
+        return isPageOpened();
+    }
+
+    @Override
+    public AddContactPage isPageOpened() {
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.id("SAVE")));
+        return this;
+    }
+
+    public AddContactPage fillForm(Contact contact) {
 
         firstNameInput.write(contact.getFirstName());
         lastNameInput.write(contact.getLastName());
@@ -44,10 +56,12 @@ public class AddContactPage extends BasePage {
         driver.findElement(By.id("Contacts0emailAddress0")).sendKeys(contact.getEmail());
         officePhoneInput.write(contact.getOfficePhone());
         descriptionTextarea.write(contact.getDescription());
+        return this;
     }
 
-    public void clickSave() {
+    public ContactPage clickSave() {
         WebElement saveButton = wait.until(ExpectedConditions.presenceOfElementLocated(By.id("SAVE")));
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", saveButton);
+        return new ContactPage(driver);
     }
 }

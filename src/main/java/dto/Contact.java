@@ -2,15 +2,15 @@ package dto;
 
 public class Contact {
 
-    private String firstName;
-    private String lastName;
-    private String jobTitle;
-    private String mobile;
-    private String department;
-    private String fax;
-    private String email;
-    private String officePhone;
-    private String description;
+    private final String firstName;
+    private final String lastName;
+    private final String jobTitle;
+    private final String mobile;
+    private final String department;
+    private final String fax;
+    private final String email;
+    private final String officePhone;
+    private final String description;
 
     public Contact(String firstName,
                    String lastName,

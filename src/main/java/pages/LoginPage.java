@@ -20,16 +20,24 @@ public class LoginPage extends BasePage {
     public LoginPage(WebDriver driver) {
         super(driver);
     }
-
-    public void open() {
+    @Override
+    public LoginPage open() {
         driver.get("https://demo.suiteondemand.com/index.php?action=Login&module=Users");
+        return isPageOpened();
     }
 
-    public void login(String login, String password) {
+    @Override
+    public LoginPage isPageOpened() {
+        wait.until(ExpectedConditions.visibilityOf(loginButton));
+        return this;
+    }
+
+    public MainPage login(String login, String password) {
         loginInput.sendKeys(login);
         passwordInput.sendKeys(password);
         loginButton.click();
         wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.id("toolbar")));
+        return new MainPage(driver);
     }
 }

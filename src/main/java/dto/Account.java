@@ -2,13 +2,13 @@ package dto;
 
 public class Account {
 
-    private String name;
-    private String phone;
-    private String fax;
-    private String website;
-    private String street;
-    private String type;
-    private String industry;
+    private final String name;
+    private final String phone;
+    private final String fax;
+    private final String website;
+    private final String street;
+    private final String type;
+    private final String industry;
 
     public Account(String name,
                    String phone,
