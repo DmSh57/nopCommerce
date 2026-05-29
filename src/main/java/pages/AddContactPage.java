@@ -1,6 +1,7 @@
 package pages;
 
 import dto.Contact;
+import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -9,6 +10,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import wrappers.Input;
 import wrappers.Textarea;
 
+@Log4j2
 public class AddContactPage extends BasePage {
 
     Input firstNameInput;
@@ -35,18 +37,20 @@ public class AddContactPage extends BasePage {
 
     @Override
     public AddContactPage open() {
+        log.info("Opening ContactPage");
         driver.get("https://demo.suiteondemand.com/index.php?module=Contacts&action=EditView");
         return isPageOpened();
     }
 
     @Override
     public AddContactPage isPageOpened() {
+        log.info("Waiting opening ContactPage");
         wait.until(ExpectedConditions.presenceOfElementLocated(By.id("SAVE")));
         return this;
     }
 
     public AddContactPage fillForm(Contact contact) {
-
+        log.info("Add new contact with name: '{}'", contact);
         firstNameInput.write(contact.getFirstName());
         lastNameInput.write(contact.getLastName());
         titleInput.write(contact.getJobTitle());
@@ -55,11 +59,11 @@ public class AddContactPage extends BasePage {
         faxInput.write(contact.getFax());
         driver.findElement(By.id("Contacts0emailAddress0")).sendKeys(contact.getEmail());
         officePhoneInput.write(contact.getOfficePhone());
-        descriptionTextarea.write(contact.getDescription());
         return this;
     }
 
     public ContactPage clickSave() {
+        log.info("Click button 'save'");
         WebElement saveButton = wait.until(ExpectedConditions.presenceOfElementLocated(By.id("SAVE")));
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", saveButton);
         return new ContactPage(driver);

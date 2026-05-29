@@ -1,6 +1,7 @@
 package pages;
 
 import dto.Account;
+import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -10,6 +11,7 @@ import wrappers.AddressTextarea;
 import wrappers.Input;
 import wrappers.Select;
 
+@Log4j2
 public class AddAccountPage extends BasePage {
 
     Input nameInput;
@@ -37,18 +39,20 @@ public class AddAccountPage extends BasePage {
 
     @Override
     public AddAccountPage open() {
+        log.info("Opening AccountPage");
         driver.get("https://demo.suiteondemand.com/index.php?module=Accounts&action=EditView");
         return isPageOpened();
     }
 
     @Override
     public AddAccountPage isPageOpened() {
+        log.info("Waiting opening AccountPage");
         wait.until(ExpectedConditions.presenceOfElementLocated(By.id("SAVE")));
         return this;
     }
 
     public AddAccountPage fillForm(Account account) {
-
+        log.info("Add new account with name: '{}'", account);
         nameInput.write(account.getName());
         phoneInput.write(account.getPhone());
         faxInput.write(account.getFax());
@@ -60,6 +64,7 @@ public class AddAccountPage extends BasePage {
     }
 
     public AccountPage clickSave() {
+        log.info("Click button 'save'");
         WebElement saveButton = wait.until(ExpectedConditions.presenceOfElementLocated(By.id("SAVE")));
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", saveButton);
         return new AccountPage(driver);
